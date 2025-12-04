@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 void main() {
+<<<<<<< HEAD
   runApp(const MyApp());
 }
 
@@ -15,10 +16,18 @@ class Review {
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
+=======
+  runApp(const ExamApp());
+}
+
+class ExamApp extends StatelessWidget {
+  const ExamApp({super.key});
+>>>>>>> c5abe3695027ff17019e086a0ab2fa375864e477
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+<<<<<<< HEAD
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.yellow),
@@ -74,8 +83,21 @@ class _HomeScreenState extends State<HomeScreen> {
         onPressed: () {
         },
         child: const Icon(Icons.add),
+=======
+      title: 'Flutter Exam Prep',
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Flutter Exam'),
+        ),
+        body: const Center(
+          child: Text('App Flutter pronta per esercizi'),
+        ),
+>>>>>>> c5abe3695027ff17019e086a0ab2fa375864e477
       ),
     );
   }
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> c5abe3695027ff17019e086a0ab2fa375864e477
