@@ -1,37 +1,61 @@
-// dart.dart - struttura base esercizio Dart puro
-
-class Cat {
+class Exercise {
   String name;
-  int age;
-  int visits;
-  
-  Cat(this.name, this.age, {this.visits = 0});
-}
+  int score;
+  DateTime submittedAt;
 
-int findMin(List<int> nums) {
-  if (nums.isEmpty) return 0;
-  int min = nums[0];
-  for (var n in nums) {
-    if (n < min) min = n;
+  Exercise({
+    required this.name,
+    required this.score,
+    required this.submittedAt,
+  });
+
+  bool get isPassed {
+    return score >= 60;
   }
-  return min;
 }
 
-Cat? oldestCat(List<Cat> cats) {
-  if (cats.isEmpty) return null;
-  Cat oldest = cats[0];
-  for (var c in cats) {
-    if (c.age > oldest.age) oldest = c;
+List<Exercise> passedOnly(List<Exercise> exercises) {
+  List<Exercise> passedList = [];
+
+  for (var ex in exercises) {
+    if (ex.isPassed == true) {
+      passedList.add(ex);
+    }
   }
-  return oldest;
+
+  return passedList;
 }
 
-double averageVisits(List<Cat> cats) {
-  if (cats.isEmpty) return 0.0;
-  int total = cats.fold(0, (sum, c) => sum + c.visits);
-  return total / cats.length;
+averageScore(List<Exercise> exercises) {
+  if (exercises.isEmpty) {
+    return null;
+  }
+
+  int total = 0;
+
+  for (var item in exercises) {
+    total = total + item.score;
+  }
+
+  double media = total / exercises.length;
+
+  return media;
 }
 
-void main() {
-  print('Dart file pronto per esercizi!');
+String bestStudent(List<Exercise> exercises) {
+  if (exercises.isEmpty) {
+    return "";
+  }
+
+  Exercise bestOne = exercises[0];
+
+  for (var e in exercises) {
+    if (e.score > bestOne.score) {
+      bestOne = e;
+    }
+  }
+
+  return bestOne.name;
 }
+
+
